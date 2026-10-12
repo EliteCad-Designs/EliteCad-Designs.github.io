@@ -13,7 +13,7 @@ This guide is for a new sole developer taking over the repository. It assembles 
 ## 0. Quick start for the new sole developer
 
 1. **Open the repo:** `EliteCad-Designs.github.io`. It is a static GitHub Pages site -- no build, no framework, no package manager. Default branch is `master`; pushing to `master` deploys live in minutes (allowed for this repo only).
-2. **Prerequisites:** a web browser (the only hard requirement). Optionally `git` + the `gh` CLI (authed as `kamditis`) for release/Pages inspection.
+2. **Prerequisites:** a web browser (the only hard requirement). Optionally `git` + the `gh` CLI for release/Pages inspection.
 3. **First "build" = open `index.html`** in a browser, or run `python -m http.server 8080` from the repo root and visit `http://localhost:8080/` to match production paths.
 4. **Start reading at `index.html`** -- the entire app (1584 lines, all HTML+CSS+JS inline). Jump to the `<script>` at line 1007: the `REGIONS` object (line 1123) is the single source of truth for all content; `customIcons` (1010), `ICON_MAP` (1060), and the `render*`/`switchRegion` functions are the dumb renderers.
 5. **To change content, edit data (`REGIONS`), not markup.** Verify in browser, then `git add index.html && git commit && git push`.
@@ -424,7 +424,7 @@ There are also untracked stray files in the working tree you can ignore or delet
 ### Prerequisites
 
 - A web browser. That is the hard requirement.
-- Git, and the `gh` CLI (GitHub CLI) authenticated to the `kamditis` account, **only** if you need to upload add-in download ZIPs to Releases or inspect Pages status. Confirm with `gh auth status` (the working machine is logged in as `kamditis` with `repo` + `workflow` scopes).
+- Git, and the `gh` CLI (GitHub CLI) authenticated to the admin account, **only** if you need to upload add-in download ZIPs to Releases or inspect Pages status. Confirm with `gh auth status` (the working machine is logged in as an admin with `repo` + `workflow` scopes).
 - You do **not** need to close Revit or Navisworks, and you do **not** need any .NET SDK, Visual Studio workload, or Revit API reference assembly to work on this repo. Those prerequisites belong to the add-in source repos, not here.
 
 ### How deployment works (the "build")
