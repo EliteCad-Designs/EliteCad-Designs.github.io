@@ -467,7 +467,7 @@
         <h1>EliteScan</h1>
         <div class="accent-bar"></div>
         <p class="subtitle">A tutorial walkthrough of every ribbon button, dialog, and workflow in the point cloud deviation analysis plugin</p>
-        <p class="version">v2.4.1 / Tutorial &amp; Reference Guide</p>
+        <p class="version">v2.5.0 / Tutorial &amp; Reference Guide</p>
     </div>
 
     <!-- ============================================================ -->
@@ -570,8 +570,8 @@
             <div class="col-card" style="border-left:3px solid var(--scan);margin-top:0.15in;">
                 <h3 style="color:var(--scan);">Panorama extraction choice at place time</h3>
                 <ul class="col-cyan">
-                    <li><strong>Extract all now</strong> &mdash; loop every scan and write all panorama images up front (shows a progress bar; you can cancel)</li>
-                    <li><strong>Extract lazily</strong> &mdash; skip extraction now; each scan's panorama is pulled from the cloud the first time you open it in the 360 Viewer</li>
+                    <li><strong>Extract all now</strong> &mdash; prepare every scan's panorama in the background, several at once, while you keep working in Revit. A small progress window shows how far along it is; you can hide it or cancel the remaining scans</li>
+                    <li><strong>Extract lazily</strong> &mdash; skip extraction now; each scan's panorama is prepared the first time you open it in the 360 Viewer, which shows <em>Extracting...</em> until it is ready</li>
                     <li><strong>Either way</strong> &mdash; only <em>structured</em> scans have a panorama; the viewing orientation is baked here regardless of this choice (see Section 08)</li>
                 </ul>
             </div>
@@ -654,6 +654,10 @@
                 <tr>
                     <td><span class="btn-pill pill-gray">Cancel</span></td>
                     <td>Stops tracking an in-progress conversion; the row stays listed as a preview so you can Build cache later.</td>
+                </tr>
+                <tr>
+                    <td><span class="btn-pill pill-gray">Use Revit display</span></td>
+                    <td>Switches an EliteScan cloud back to a standard Revit point cloud, keeping its position and pin. The render cache is kept, so <strong>Build cache</strong> switches it back instantly without converting again. Unavailable while the cloud is converting or if its <span class="key">.rcp</span> is missing.</td>
                 </tr>
                 <tr>
                     <td><span class="btn-pill pill-cyan">Place scans</span></td>
@@ -2085,7 +2089,7 @@
         <div class="accent-bar"></div>
         <div class="contact">
             <strong>Analysis</strong> &bull; <strong>Viewer</strong> &bull; <strong>Point Clouds</strong> &mdash; Point cloud deviation analysis for Revit<br>
-            Revit 2022&ndash;2026 &bull; .NET 4.8 / .NET 8.0 &bull; ReCap SDK point-cloud engine &bull; v2.4.1
+            Revit 2022&ndash;2026 &bull; .NET 4.8 / .NET 8.0 &bull; ReCap SDK point-cloud engine &bull; v2.5.0
         </div>
     </div>
 
