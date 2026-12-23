@@ -467,7 +467,7 @@
         <h1>EliteScan</h1>
         <div class="accent-bar"></div>
         <p class="subtitle">A tutorial walkthrough of every ribbon button, dialog, and workflow in the point cloud deviation analysis plugin</p>
-        <p class="version">v2.5.0 / Tutorial &amp; Reference Guide</p>
+        <p class="version">v2.6.0 / Tutorial &amp; Reference Guide</p>
     </div>
 
     <!-- ============================================================ -->
@@ -702,7 +702,7 @@
                 <tr><th style="width:180px;">Control</th><th>What it does</th></tr>
                 <tr>
                     <td><span class="btn-name">Density</span></td>
-                    <td>How many points the renderer draws. Presets <span class="key">Low (1M)</span>, <span class="key">Medium (3M, default)</span>, <span class="key">High (6M)</span>, <span class="key">Ultra (10M)</span>, plus a fine slider. Higher density shows more detail where the camera needs it.</td>
+                    <td>How many points the renderer draws. Presets <span class="key">Low (1M)</span>, <span class="key">Medium (3M, default)</span>, <span class="key">High (6M)</span>, <span class="key">Ultra (10M)</span>, plus a fine slider. Higher density shows more detail where the camera needs it. In plans, sections and elevations, a lower density gives evenly spread, coarser points across the whole view (v2.6.0).</td>
                 </tr>
                 <tr>
                     <td><span class="btn-name">Point size</span></td>
@@ -715,6 +715,10 @@
                 <tr>
                     <td><span class="btn-name">Style &mdash; X-ray</span></td>
                     <td>Draws the cloud semi-transparent so you can read model geometry and structure through it. The <span class="key">Contrast</span> slider controls how see-through it gets. Works with any color mode.</td>
+                </tr>
+                <tr>
+                    <td><span class="btn-name">Style &mdash; Surfels</span></td>
+                    <td>Lays each point flat on the surface it belongs to, so walls, floors and ceilings look solid instead of dotted (new in v2.6.0). The <span class="key">Size</span> slider (1&ndash;4x) makes the points larger or smaller, and <span class="key">Transparency</span> lets you see through them. Needs a cache built with v2.1.0 or newer, like Intensity and Normal shading.</td>
                 </tr>
                 <tr>
                     <td><span class="btn-name">Color &mdash; RGB</span></td>
@@ -1392,6 +1396,14 @@
                     <td><span class="btn-name">Range</span></td>
                     <td>Text box labeled "Range:" (default 30 ft) that sets the maximum distance, in feet, at which navigation hotspots to neighboring scans appear (bound to Hotspot Max Distance). Scans farther apart won't show a hotspot. Does not affect point-cloud visibility.</td>
                 </tr>
+                <tr>
+                    <td><span class="btn-pill pill-amber">Colour / Intensity</span></td>
+                    <td>Switches between the scan's colour photo and the scanner's intensity image, which shows how strongly each surface reflected the laser. Useful when the photo is too dark. The intensity image is made the first time you ask for it, and the view direction stays put when you switch (new in v2.6.0).</td>
+                </tr>
+                <tr>
+                    <td><span class="btn-name">Gamma / Brightness</span></td>
+                    <td>Sliders that lighten or darken the image: Gamma above 1 brings out dark areas, Brightness scales the whole image. <span class="btn-pill pill-gray">Reset</span> sets both back to 1. The colour and intensity images each keep their own settings, and the viewer remembers them (new in v2.6.0).</td>
+                </tr>
             </table>
         </div>
         <div class="slide-footer">
@@ -1963,6 +1975,10 @@
                     <td>Global display dials (Section 03): point density, point size, and style, plus the fallback color defaults a new cloud inherits. Kept separate from <span class="key">settings.json</span> so display changes never touch analysis setup.</td>
                 </tr>
                 <tr>
+                    <td><span class="key">Global\Scan\panorama-settings.json</span></td>
+                    <td>360 viewer preferences (v2.6.0, Section 08): which image is shown (colour or intensity) and the gamma and brightness for each.</td>
+                </tr>
+                <tr>
                     <td><span class="key">{Project}\Scan\cloud-render-settings.json</span></td>
                     <td>Per-cloud color settings (v2.2.0, Section 03): each cloud's color mode, elevation range or level offsets, and uniform color &mdash; saved per project so every cloud remembers its own look.</td>
                 </tr>
@@ -2089,7 +2105,7 @@
         <div class="accent-bar"></div>
         <div class="contact">
             <strong>Analysis</strong> &bull; <strong>Viewer</strong> &bull; <strong>Point Clouds</strong> &mdash; Point cloud deviation analysis for Revit<br>
-            Revit 2022&ndash;2026 &bull; .NET 4.8 / .NET 8.0 &bull; ReCap SDK point-cloud engine &bull; v2.5.0
+            Revit 2022&ndash;2027 &bull; .NET 4.8 / .NET 8.0 / .NET 10 &bull; ReCap SDK point-cloud engine &bull; v2.6.0
         </div>
     </div>
 
