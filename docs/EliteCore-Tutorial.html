@@ -468,7 +468,7 @@
         <h1>EliteCore</h1>
         <div class="accent-bar"></div>
         <p class="subtitle">A tutorial walkthrough of every ribbon button, dialog, and workflow in the core utilities plugin for project setup, auto-sync, tab coloring, sheet management, batch export, and property matching</p>
-        <p class="version">v1.0.19 / Tutorial &amp; Reference Guide</p>
+        <p class="version">v2.0.0 / Tutorial &amp; Reference Guide</p>
     </div>
 
     <!-- ============================================================ -->
@@ -486,7 +486,7 @@
             <span class="tab-label">Elite Core</span>
         </div>
         <div class="slide-body">
-            <p style="color:var(--text-dim);margin-bottom:0.15in;font-size:11pt;">EliteCore installs a dedicated &ldquo;Elite Core&rdquo; tab in the Revit ribbon. It contains seven panels grouping core utilities for project setup, automatic syncing, tab color customization, sheet management, batch export, property matching, and view tools. Supports Revit 2022 through 2026.</p>
+            <p style="color:var(--text-dim);margin-bottom:0.15in;font-size:11pt;">EliteCore installs a dedicated &ldquo;Elite Core&rdquo; tab in the Revit ribbon. It contains seven panels grouping core utilities for project setup, automatic syncing, tab color customization, sheet management, batch export, property matching, section moving, and view tools. Supports Revit 2022 through 2027.</p>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.2in;margin-bottom:0.15in;">
                 <div class="col-card" style="border-left:3px solid var(--core);">
                     <h3 style="color:var(--core);">Project Setup panel</h3>
@@ -530,6 +530,8 @@
                     <h3 style="color:var(--core);">Modify panel</h3>
                     <ul class="col-purple">
                         <li><strong>Match Props</strong> &mdash; Copy family type and parameters from one element to others</li>
+                        <li><strong>Select Sections</strong> &mdash; Choose which sections to move (remembered per project)</li>
+                        <li><strong>Move Sections</strong> &mdash; Click in a plan view to move those sections there</li>
                     </ul>
                 </div>
             </div>
@@ -1564,10 +1566,58 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SECTION 13: VIEW TOOLS - CUT PLANE                           -->
+    <!-- SECTION 13: MODIFY - SECTION MOVER                           -->
     <!-- ============================================================ -->
     <div class="slide slide-section">
         <div class="section-label">Section 13</div>
+        <h2>Modify &mdash; Section Mover</h2>
+        <div class="section-sub">Move your working sections anywhere in the model with one click in a plan view</div>
+    </div>
+
+    <div class="slide slide-content">
+        <div class="slide-header">
+            <h2>Select Sections &amp; Move Sections</h2>
+            <span class="tab-label">Modify &gt; Select Sections / Move Sections</span>
+        </div>
+        <div class="slide-body">
+            <p style="color:var(--text-dim);margin-bottom:0.15in;font-size:11pt;">Reuse the same few sections all over the model instead of dragging them around or drawing new ones. Choose your sections once, then click wherever you want to look next.</p>
+
+            <div class="col-card" style="border-left:3px solid var(--core);margin-bottom:0.15in;">
+                <h3 style="color:var(--core);">Workflow</h3>
+                <table class="btn-table">
+                    <tr><td class="key">1. Choose sections</td><td class="desc">Select one or more sections and click <span class="btn-pill pill-purple">Select Sections</span>. If nothing is selected, the command asks you to pick them; click Finish on the Options Bar when done.</td></tr>
+                    <tr><td class="key">2. Run the move</td><td class="desc">In a plan view, click <span class="btn-pill pill-purple">Move Sections</span>.</td></tr>
+                    <tr><td class="key">3. Click a point</td><td class="desc">Every remembered section moves there and the command ends. Press Esc before clicking to cancel. One undo puts the sections back.</td></tr>
+                </table>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.2in;">
+                <div class="col-card" style="border-left:3px solid var(--scan);">
+                    <h3 style="color:var(--scan);">How sections move</h3>
+                    <ul class="col-cyan">
+                        <li><strong>Centered on your click</strong> &mdash; Each section line is centered on the point, which suits a crossing pair of sections. Parallel sections end up on top of each other</li>
+                        <li><strong>Nothing else changes</strong> &mdash; Direction, size, and elevation stay the same</li>
+                        <li><strong>No snapping</strong> &mdash; The sections go exactly where you click, which keeps the tool fast in models with point clouds</li>
+                    </ul>
+                </div>
+                <div class="col-card" style="border-left:3px solid var(--danger);">
+                    <h3 style="color:var(--danger);">Requirements</h3>
+                    <ul>
+                        <li>Active plan view for Move Sections</li>
+                        <li>Sections that are not pinned or owned by another user (these are listed and skipped)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p style="margin-top:0.15in;font-size:10pt;color:var(--text-muted);">Your sections are remembered for each project, even after restarting Revit. Run Select Sections again to change them. Elevations, callouts, and reference sections cannot be selected. Assign Move Sections a keyboard shortcut in Revit&rsquo;s Keyboard Shortcuts dialog for the quickest workflow.</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 14: VIEW TOOLS - CUT PLANE                           -->
+    <!-- ============================================================ -->
+    <div class="slide slide-section">
+        <div class="section-label">Section 14</div>
         <h2>View Tools &mdash; Cut Plane</h2>
         <div class="section-sub">Nudge the active plan view&rsquo;s cut plane up or down by a step you set &mdash; no more digging through the View Range dialog</div>
     </div>
@@ -1613,10 +1663,10 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SECTION 14: VIEW TOOLS - CATEGORY VISIBILITY                 -->
+    <!-- SECTION 15: VIEW TOOLS - CATEGORY VISIBILITY                 -->
     <!-- ============================================================ -->
     <div class="slide slide-section">
-        <div class="section-label">Section 14</div>
+        <div class="section-label">Section 15</div>
         <h2>View Tools &mdash; Category Visibility</h2>
         <div class="section-sub">Six one-click toggles that check or uncheck an entire Visibility/Graphics category group on the active view</div>
     </div>
@@ -1666,10 +1716,10 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SECTION 15: VIEW TOOLS - WORKSET TOGGLE                       -->
+    <!-- SECTION 16: VIEW TOOLS - WORKSET TOGGLE                       -->
     <!-- ============================================================ -->
     <div class="slide slide-section">
-        <div class="section-label">Section 15</div>
+        <div class="section-label">Section 16</div>
         <h2>View Tools &mdash; Workset Toggle</h2>
         <div class="section-sub">Pick a set of worksets once, then hide or show them all in the active view with one click or one key</div>
     </div>
@@ -1717,10 +1767,10 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SECTION 16: DEFAULT COLOR PALETTE                             -->
+    <!-- SECTION 17: DEFAULT COLOR PALETTE                             -->
     <!-- ============================================================ -->
     <div class="slide slide-section">
-        <div class="section-label">Section 16</div>
+        <div class="section-label">Section 17</div>
         <h2>Default color palette</h2>
         <div class="section-sub">The 10 built-in colors used for order-based tab assignment</div>
     </div>
@@ -1783,10 +1833,10 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SECTION 17: FILE STORAGE                                     -->
+    <!-- SECTION 18: FILE STORAGE                                     -->
     <!-- ============================================================ -->
     <div class="slide slide-section">
-        <div class="section-label">Section 17</div>
+        <div class="section-label">Section 18</div>
         <h2>File storage locations</h2>
         <div class="section-sub">Where EliteCore stores settings, logs, and shared parameter files</div>
     </div>
@@ -1835,6 +1885,10 @@
                     <td><span class="key">%LOCALAPPDATA%\EliteTools\{ProjectName}\Core\WorksetToggleSettings.json</span></td>
                 </tr>
                 <tr>
+                    <td class="btn-name">Section mover selection</td>
+                    <td><span class="key">%LOCALAPPDATA%\EliteTools\{ProjectName}\Core\SectionMoverSettings.json</span></td>
+                </tr>
+                <tr>
                     <td class="btn-name">Shared parameters</td>
                     <td><span class="key">%LOCALAPPDATA%\EliteTools\SharedParameters\ECD_SharedParameters.txt</span></td>
                 </tr>
@@ -1849,10 +1903,10 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SECTION 18: GETTING STARTED                                  -->
+    <!-- SECTION 19: GETTING STARTED                                  -->
     <!-- ============================================================ -->
     <div class="slide slide-section">
-        <div class="section-label">Section 18</div>
+        <div class="section-label">Section 19</div>
         <h2>Getting started</h2>
         <div class="section-sub">Recommended setup workflow for a new project</div>
     </div>
@@ -1924,6 +1978,11 @@
                     <td class="btn-name">Set up the workset toggle</td>
                     <td class="desc">In a workshared project, click <span class="btn-pill pill-purple">Workset Config</span> and check the worksets you want to control, then press <span class="btn-pill pill-purple">Toggle Worksets</span> (or its keyboard shortcut) to hide or show them all in the active view.</td>
                 </tr>
+                <tr>
+                    <td class="btn-name"><span class="btn-pill pill-purple">12</span></td>
+                    <td class="btn-name">Set up your working sections</td>
+                    <td class="desc">Select the sections you use most and click <span class="btn-pill pill-purple">Select Sections</span>. Then, in any plan view, click <span class="btn-pill pill-purple">Move Sections</span> and click where you want them.</td>
+                </tr>
             </table>
         </div>
     </div>
@@ -1977,7 +2036,7 @@
         <div class="accent-bar"></div>
         <div class="contact">
             <strong>Project Setup</strong> &bull; <strong>Auto Sync</strong> &bull; <strong>Tab Colors</strong> &bull; <strong>Batch Export</strong> &bull; <strong>Match Properties</strong> &bull; <strong>View Tools</strong> &mdash; Core utilities for Revit<br>
-            Revit 2022&ndash;2026 &bull; .NET 4.8 / .NET 8.0 &bull; v1.0.19
+            Revit 2022&ndash;2027 &bull; .NET 4.8 / .NET 8.0 / .NET 10 &bull; v2.0.0
         </div>
     </div>
 

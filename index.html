@@ -1353,10 +1353,12 @@
                 color: '#A78BFA',
                 colorVar: 'var(--core)',
                 released: true,
-                version: 'v1.0.19',
-                downloadUrl: 'https://github.com/EliteCad-Designs/EliteCad-Designs.github.io/releases/download/EliteCore-latest/EliteCore-v1.0.19.zip',
-                downloadFile: 'EliteCore-v1.0.19.zip',
+                version: 'v2.0.0',
+                downloadUrl: 'https://github.com/EliteCad-Designs/EliteCad-Designs.github.io/releases/download/EliteCore-latest/EliteCore-v2.0.0.zip',
+                downloadFile: 'EliteCore-v2.0.0.zip',
                 docsUrl: 'docs/EliteCore-Tutorial.html',
+                platformVersions: '2022 - 2027',
+                supportedVersions: '<strong>Supported Revit Versions:</strong> 2022, 2023, 2024, 2025, 2026, 2027',
                 description: 'Project setup and shared utilities for Autodesk Revit.',
                 installation: [
                     'Download the ZIP file.',
@@ -1405,6 +1407,8 @@
                         title: 'Modify',
                         tools: [
                             { id: 'match_properties', label: 'Match Props', icon: 'paintbrush', fn: 'AutoCAD-style property copy for Revit. Select the elements you want to change first using Revit\'s own selection tools (window select, right-click > Select Connected, filters), run the command, then pick one element to copy from. A preview dialog shows exactly what will change — family type and instance parameters — before applying everything in a single undo step.', videoRef: '', changelog: 'v1.0.16: New command.', requirements: ['Active Revit project open', 'One or more target elements selected before running the command'] },
+                            { id: 'select_sections', label: 'Select Sections', icon: 'list-checks', fn: 'Choose one or more sections for the Move Sections button to move. Select them first, or run the command and pick them, then click Finish. EliteCore remembers your choice for each project, even after you restart Revit.', videoRef: '', changelog: 'v2.0.0: New command.', requirements: ['A view that shows your section markers'] },
+                            { id: 'move_sections', label: 'Move Sections', icon: 'move', fn: 'Click once in a plan view and your remembered sections move there. Each section line is centered on the point you click, and its direction, size, and elevation stay the same. One undo puts them back. Assign it a keyboard shortcut in Revit\'s Keyboard Shortcuts dialog (search "Move Sections") to jump your working sections around the model quickly.', videoRef: '', changelog: 'v2.0.0: New command.', requirements: ['Active plan view'] }
                         ]
                     },
                     {
